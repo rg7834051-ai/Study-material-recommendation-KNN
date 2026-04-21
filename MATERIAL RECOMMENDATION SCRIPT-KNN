@@ -1,0 +1,40 @@
+# Import libraries
+import pandas as pd
+from sklearn.neighbors import NearestNeighbors
+
+# Step 1: Predefined dataset (study materials with topics)
+data = {
+    'title': [
+        'ML Basics',
+        'Deep Learning',
+        'Data Science Intro',
+        'Python Programming',
+        'Statistics Fundamentals',
+        'AI Concepts'
+    ],
+    'math':    [1, 1, 1, 0, 1, 1],
+    'coding':  [1, 1, 1, 1, 0, 1],
+    'theory':  [1, 1, 1, 1, 1, 1]
+}
+
+df = pd.DataFrame(data)
+
+# Step 2: Features (topic vectors)
+X = df[['math', 'coding', 'theory']]
+
+# Step 3: Train KNN model
+model = NearestNeighbors(n_neighbors=3, metric='euclidean')
+model.fit(X)
+
+# Step 4: Recommendation function
+def recommend_study_material(math, coding, theory):
+    user_input = [[math, coding, theory]]
+    distances, indices = model.kneighbors(user_input)
+    
+    print("\nRecommended Study Materials:")
+    for i in indices[0]:
+        print("-", df.iloc[i]['title'])
+
+# Step 5: Example user interest
+# (1 = interested, 0 = not interested)
+recommend_study_material(math=1, coding=1, theory=1)
